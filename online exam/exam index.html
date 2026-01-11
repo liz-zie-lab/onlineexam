@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Josh University Online Exam</title>
+<style>
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background: lightgray; 
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 700px;
+        margin: auto;
+        background: white; 
+        padding: 20px;
+        border: 1px solid gray; 
+        border-radius: 8px;
+    }
+
+    h2 {
+        text-align: center;
+        color: navy; 
+    }
+
+    label {
+        display: block;
+        margin-top: 15px;
+        font-weight: bold;
+    }
+
+    input[type="text"], textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+        border: 1px solid gray; 
+        border-radius: 4px;
+    }
+
+    button {
+        background: navy; 
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        font-size: 16px;
+        border-radius: 4px;
+    }
+
+    button:hover {
+        background: royalblue; 
+    }
+
+    .submitted-message {
+        margin-top: 20px;
+        color: green;
+        font-weight: bold;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Josh University Online Exam</h2>
+
+    <form id="examForm">
+        <label>Student Name</label>
+        <input type="text" id="name" required placeholder="Enter your full name">
+
+        <label>Admission Number</label>
+        <input type="text" id="adm" required placeholder="Enter your KNEC number">
+
+        <label>Question 1: What is the capital of Kenya?</label>
+        <input type="text" id="q1" required placeholder="Your answer">
+
+        <label>Question 2: Explain the importance of data communication.</label>
+        <textarea id="q2" rows="4" required placeholder="Your answer"></textarea>
+
+        <label>Question 3: Write your feedback or comments (optional).</label>
+        <textarea id="q3" rows="4" placeholder="Your answer"></textarea>
+
+        <button type="submit">Submit Exam</button>
+    </form>
+
+    <div class="submitted-message" id="submittedMessage" style="display:none;">
+        Your exam has been submitted successfully. Thank you!
+    </div>
+</div>
+
+<script>
+    const examForm = document.getElementById('examForm');
+    const submittedMessage = document.getElementById('submittedMessage');
+
+    examForm.addEventListener('submit', function(e) {
+        e.preventDefault(); // prevent default form submission
+
+        // Disable all input fields and button after submission
+        const elements = examForm.elements;
+        for(let i=0; i<elements.length; i++){
+            elements[i].disabled = true;
+        }
+
+        // Show submission message
+        submittedMessage.style.display = 'block';
+    });
+</script>
+
+</body>
+</html>
